@@ -8,32 +8,27 @@ export default function AnimatedText({ children, className, delay = 0 }) {
   const textRef = useRef()
 
   useEffect(() => {
-    const el = textRef.current
-    
-    gsap.fromTo(el, 
-      {
-        opacity: 0,
-        y: 40,
-      },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 1.5,
-        delay: delay,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: el,
-          start: "top 85%", 
-          toggleActions: "play none none reverse",
+    // React 18 strict mode safety using gsap.context
+    const ctx = gsap.context(() => {
+      gsap.fromTo(textRef.current, 
+        { opacity: 0, y: 40 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 1.5,
+          delay: delay,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: textRef.current,
+            start: "top 90%", // Trigger slightly earlier
+            toggleActions: "play none none reverse",
+          }
         }
-      }
-    )
+      )
+    }, textRef)
 
-    return () => {
-      ScrollTrigger.getAll().forEach(t => {
-        if (t.trigger === el) t.kill()
-      })
-    }
+    // Revert context cleans up all timelines and triggers properly when component unmounts
+    return () => ctx.revert()
   }, [delay])
 
   return (
