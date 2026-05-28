@@ -1,40 +1,16 @@
-import { useEffect } from 'react'
-import Lenis from '@studio-freight/lenis'
 import Scene from './components/Scene'
 import Overlay from './components/Overlay'
 
 function App() {
-  useEffect(() => {
-    const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      direction: 'vertical',
-      gestureDirection: 'vertical',
-      smooth: true,
-      mouseMultiplier: 1,
-      smoothTouch: false,
-      touchMultiplier: 2,
-      infinite: false,
-    })
-
-    function raf(time) {
-      lenis.raf(time)
-      requestAnimationFrame(raf)
-    }
-
-    requestAnimationFrame(raf)
-
-    return () => {
-      lenis.destroy()
-    }
-  }, [])
-
   return (
     <>
-      <div className="fixed inset-0 z-0 bg-black">
+      {/* 3D Scene stays fixed in background */}
+      <div className="fixed inset-0 z-0 bg-black pointer-events-none">
         <Scene />
       </div>
-      <div className="relative z-10 w-full h-full pointer-events-none">
+      
+      {/* Overlay just scrolls naturally with the page */}
+      <div className="relative z-10 w-full pointer-events-none">
         <Overlay />
       </div>
     </>
