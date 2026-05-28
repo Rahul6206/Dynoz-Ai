@@ -89,7 +89,7 @@ export default function NeuralCore() {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
         scrollTrigger: {
-          trigger: document.body,
+          trigger: "#main-3d-scenes",
           start: "top top",
           end: "bottom bottom",
           scrub: 1.5,
@@ -97,10 +97,10 @@ export default function NeuralCore() {
       })
 
       // Scene 2: Move right for "Reservations"
-      tl.to(meshRef.current.position, { x: 2.5, z: 1, ease: "power2.inOut" }, 0)
+      tl.to(meshRef.current.position, { x: 1.8, z: 1, ease: "power2.inOut" }, 0)
 
       // Scene 3: Move left for "Operations"
-      tl.to(meshRef.current.position, { x: -2.5, z: 2, ease: "power2.inOut" }, 0.33)
+      tl.to(meshRef.current.position, { x: -1.6, z: 2, ease: "power2.inOut" }, 0.33)
 
       // Scene 4: Center and scale up for "Global Scale"
       tl.to(meshRef.current.position, { x: 0, z: 3, y: 0.5, ease: "power2.inOut" }, 0.66)
