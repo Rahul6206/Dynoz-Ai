@@ -21,7 +21,7 @@ export default function AnimatedText({ children, className, delay = 0 }) {
           scrollTrigger: {
             trigger: textRef.current,
             start: "top 90%", // Trigger slightly earlier
-            toggleActions: "play none none reverse",
+            once: true, // Only animate once so it never hides unexpectedly
           }
         }
       )

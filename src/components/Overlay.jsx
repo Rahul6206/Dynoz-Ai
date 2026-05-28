@@ -22,15 +22,21 @@ export default function Overlay() {
       {/* MAIN 3D SCENES (Normal scroll, drives the 3D animation) */}
       <div id="main-3d-scenes" className="relative w-full z-10">
 
-        {/* SCENE 1: HERO */}
-        <section className="w-full h-screen flex flex-col items-center justify-center text-center px-4 bg-transparent z-0">
+        {/* SCENE 1: HERO (With Sticky Container for Scroll-Pinning) */}
+        <div className="w-full h-[250vh] relative z-0">
+          <section className="sticky top-0 w-full h-screen flex flex-col items-center justify-center text-center px-4 bg-transparent z-0">
           <div className="max-w-5xl w-full flex flex-col items-center">
             <AnimatedText delay={0.2} className="text-[10px] md:text-xs uppercase tracking-[0.4em] text-white/50 mb-8 font-semibold">
               The Engine of Service
             </AnimatedText>
 
-            <AnimatedText delay={0.4} className="text-5xl md:text-8xl font-medium tracking-tight text-white leading-[1.1] mb-12">
-              Where Service <br /> Meets Intelligence
+            <AnimatedText delay={0.4} className="relative mb-12">
+              <div id="hero-title-1" className="text-5xl md:text-8xl font-medium tracking-tight text-white leading-[1.1]">
+                Where Service <br /> Meets Intelligence
+              </div>
+              <div id="hero-title-2" className="absolute top-0 left-0 w-full text-5xl md:text-8xl font-medium tracking-tight text-[#b5cbd6] leading-[1.1] opacity-0 translate-y-8">
+                Welcome to <br /> The Future
+              </div>
             </AnimatedText>
 
             <AnimatedText delay={0.6} className="text-sm md:text-base text-white/60 max-w-md font-light leading-relaxed">
@@ -43,7 +49,8 @@ export default function Overlay() {
               </button>
             </AnimatedText>
           </div>
-        </section>
+          </section>
+        </div>
 
         {/* SCENE 2: RESERVATIONS */}
         <section className="w-full h-screen flex flex-col justify-center px-8 md:px-24 bg-transparent z-10">
@@ -161,38 +168,68 @@ export default function Overlay() {
           </div>
         </section>
 
-        {/* NEW PAGE 3: ABOUT US (Dark Mode + Node Diagram) */}
-        <section className="sticky top-0 w-full min-h-screen flex flex-col justify-center px-8 md:px-24 bg-[#010101] text-white rounded-t-[3rem] shadow-[0_-40px_80px_rgba(0,0,0,0.8)] z-60 overflow-hidden">
-          <div className="max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-
-            {/* Left Side: 3D Gem Node Diagram */}
-            <div className="relative w-full aspect-square md:aspect-auto md:h-[600px] flex items-center justify-center">
-              <GemNode />
+        {/* NEW PAGE 3: ABOUT US (Dark Mode + Node Diagram) - Stacking Card with Scrolling Text */}
+        <section className="relative w-full z-60">
+          
+          {/* STICKY LAYER: Background, Rounded Top, Shadow, and Left 3D Node (Stays pinned) */}
+          <div className="sticky top-0 w-full h-screen bg-[#010101] text-white rounded-t-[3rem] shadow-[0_-40px_80px_rgba(0,0,0,0.8)] overflow-hidden flex items-center px-8 md:px-24">
+            <div className="max-w-7xl w-full mx-auto flex w-full">
+              {/* Left Side: 3D Gem Node Diagram */}
+              <div className="w-full lg:w-1/2 h-full flex items-center justify-center">
+                <div className="relative w-full aspect-square md:aspect-auto md:h-[600px] flex items-center justify-center">
+                  <GemNode />
+                </div>
+              </div>
+              <div className="w-full lg:w-1/2"></div>
             </div>
+          </div>
 
-            {/* Right Side: Text Content matching reference 2 */}
-            <div className="space-y-8">
-              <AnimatedText delay={0.2} className="text-[12px] uppercase tracking-[0.4em] text-white/80 font-bold">
-                About Us
-              </AnimatedText>
+          {/* SCROLLING TEXT LAYER: Overlaid on top of the sticky background */}
+          <div className="relative z-10 w-full max-w-7xl mx-auto flex flex-col lg:flex-row -mt-[100vh] px-8 md:px-24 pointer-events-none">
+            {/* Empty left column */}
+            <div className="w-full lg:w-1/2"></div>
 
-              <ScrollRevealText
-                text="Dynoz is a team of professionals with over 8+ years demonstrated competence in AI, focuses on delivering integrated, reliable."
-                className="text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight text-gray-700 leading-[1.1]"
-              />
+            {/* Right Side: Long Scrolling Text Content */}
+            <div className="w-full lg:w-1/2 pt-[100vh] pb-[120vh] flex flex-col gap-[60vh] pointer-events-auto">
+              
+              {/* Part 1 */}
+              <div className="space-y-8">
+                <AnimatedText delay={0.2} className="text-[12px] uppercase tracking-[0.4em] text-white/80 font-bold">
+                  About Us
+                </AnimatedText>
+                <ScrollRevealText
+                  text="Dynoz is a team of professionals with over 8+ years demonstrated competence in AI, focuses on delivering integrated, reliable solutions."
+                  className="text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight text-gray-700 leading-[1.1]"
+                />
+              </div>
 
-              <AnimatedText delay={0.6}>
-                <button className="mt-8 px-8 py-3 rounded-full border border-white/20 text-xs uppercase tracking-widest text-white hover:bg-white hover:text-black transition-all duration-300 cursor-pointer flex items-center gap-2">
-                  Our Services <span>→</span>
-                </button>
-              </AnimatedText>
+              {/* Part 2 */}
+              <div className="space-y-8">
+                <ScrollRevealText
+                  text="Embed Dynoz as a native AI agent in your platform, powering voice and chat across support, bookings, and service workflows."
+                  className="text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight text-gray-700 leading-[1.1]"
+                />
+              </div>
+
+              {/* Part 3 */}
+              <div className="space-y-8">
+                <ScrollRevealText
+                  text="Engineered for absolute speed, scale, and consistency across hotels, travel platforms, and global airlines."
+                  className="text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight text-gray-700 leading-[1.1]"
+                />
+                <AnimatedText delay={0.2}>
+                  <button className="mt-12 px-8 py-3 rounded-full border border-white/20 text-xs uppercase tracking-widest text-white hover:bg-white hover:text-black transition-all duration-300 cursor-pointer flex items-center gap-2">
+                    Our Services <span>→</span>
+                  </button>
+                </AnimatedText>
+              </div>
+
             </div>
-
           </div>
         </section>
 
         {/* NEW PAGE 4: Start Journey */}
-        <section className="sticky top-0 w-full min-h-screen flex flex-col items-center justify-center px-4 bg-gradient-to-b from-[#141414] to-black rounded-t-[3rem] border-t border-white/20 shadow-[0_-30px_60px_rgba(0,0,0,0.6)] z-[70]">
+        <section className="sticky top-0 w-full min-h-screen flex flex-col items-center justify-center px-4 bg-gradient-to-b from-[#141414] to-black rounded-t-[3rem] border-t border-white/20 shadow-[0_-30px_60px_rgba(0,0,0,0.6)] z-[70] -mt-[100vh]">
           <div className="text-center max-w-3xl">
             <AnimatedText delay={0.2} className="text-5xl md:text-8xl font-medium tracking-tight text-white mb-8">
               Ready to scale?

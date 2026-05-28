@@ -24,14 +24,15 @@ function App() {
     <>
       {/* Loading Screen overlays everything and controls entrance animation */}
       {isLoading && <LoadingScreen onComplete={() => setIsLoading(false)} />}
+      
+      {/* Overlay just scrolls naturally with the page (Mounts first so GSAP can find its elements) */}
+      <div className="relative z-10 w-full pointer-events-none">
+        <Overlay />
+      </div>
+
       {/* 3D Scene stays fixed in background */}
       <div className="fixed inset-0 z-0 bg-black pointer-events-none">
         <Scene />
-      </div>
-      
-      {/* Overlay just scrolls naturally with the page */}
-      <div className="relative z-10 w-full pointer-events-none">
-        <Overlay />
       </div>
     </>
   )

@@ -17,7 +17,7 @@ export default function Scene() {
       <directionalLight position={[-5, -5, -5]} intensity={0.5} color="#4a7cff" />
       
       {/* High-quality reflections */}
-      <Environment preset="city" />
+      <Environment preset="lobby" />
 
       {/* The main object */}
       <NeuralCore />
