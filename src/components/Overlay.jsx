@@ -3,6 +3,7 @@ import GemNode from './GemNode'
 import ScrollRevealText from './ScrollRevealText'
 import TechCard from './TechCard'
 import FooterWatermark from './FooterWatermark'
+import AnimatedCounter from './AnimatedCounter'
 
 export default function Overlay() {
   return (
@@ -33,16 +34,16 @@ export default function Overlay() {
             </AnimatedText>
 
             <AnimatedText delay={0.4} className="relative mb-12">
-              <div id="hero-title-1" className="text-5xl md:text-8xl font-medium tracking-tight text-white leading-[1.1]">
+              <h1 id="hero-title-1" className="text-5xl md:text-8xl font-medium tracking-tight text-white leading-[1.1]">
                 Where Service <br /> Meets Intelligence
-              </div>
+              </h1>
               <div id="hero-title-2" className="absolute top-0 left-0 w-full text-5xl md:text-8xl font-medium tracking-tight text-[#b5cbd6] leading-[1.1] opacity-0 translate-y-8">
                 Welcome to <br /> The Future
               </div>
             </AnimatedText>
 
             <AnimatedText delay={0.6} className="text-sm md:text-base text-white/60 max-w-md font-light leading-relaxed">
-              Dynoz is an engineered AI operations layer built exclusively for hospitality and travel. Every customer, instantly assisted.
+              Dynoz automates customer interactions for hotels, travel agencies, OTAs, and airlines with multilingual AI agents across voice and chat.
             </AnimatedText>
 
             <AnimatedText delay={1.0} className="mt-16">
@@ -96,7 +97,7 @@ export default function Overlay() {
             </AnimatedText>
 
             <AnimatedText delay={0.2} className="text-5xl md:text-7xl font-medium tracking-tight text-white mb-10">
-              Multilingual. <br /> Always On.
+              Every Customer<br /> Instantly Assisted.
             </AnimatedText>
 
             <AnimatedText delay={0.4} className="text-lg text-white/60 font-light leading-relaxed max-w-lg mx-auto mb-16">
@@ -133,7 +134,7 @@ export default function Overlay() {
             {/* Tighter Visual Hierarchy Header */}
             <div className="flex flex-col items-center text-center mb-16">
               <AnimatedText delay={0} className="text-[10px] md:text-xs uppercase tracking-[0.3em] text-blue-400 mb-4 font-semibold opacity-80">
-                POWERING DYNOZ AI
+                Who we serve
               </AnimatedText>
 
               <AnimatedText delay={0.2} className="text-4xl md:text-6xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-br from-blue-100 via-white to-blue-600 drop-shadow-[0_0_20px_rgba(59,130,246,0.3)] mb-6">
@@ -148,18 +149,18 @@ export default function Overlay() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <TechCard 
                 delay={0.2}
-                title="# Three.js & WebGL" 
-                description="Powering our ultra-premium immersive 3D interface, allowing for real-time fluid visual feedback and neural network visualizations directly in the browser."
+                title="Hotels & Stays" 
+                description="Automates front desk calls, concierge requests, and in-stay interactions with real-time PMS integration to execute, not just respond."
               />
               <TechCard 
                 delay={0.4}
-                title="# GSAP ScrollTrigger" 
-                description="Driving the physics-based synchronized animations that tie scroll velocity to real-time 3D rotation, creating a completely seamless interactive journey."
+                title="Travel platforms" 
+                description="Embed Dynoz as a native AI agent in your platform, powering voice and chat across support, bookings, and service workflows."
               />
               <TechCard 
                 delay={0.6}
-                title="# React Three Fiber" 
-                description="Bridging React's declarative component model with WebGL's performance, enabling sophisticated rendering techniques and complex scene orchestrations."
+                title="Airlines" 
+                description="Delivers always-on voice and chat support across traveler interactions, from status queries and rebooking to FAQs, in the traveler's language."
               />
             </div>
           </div>
@@ -170,10 +171,10 @@ export default function Overlay() {
           <div className="max-w-5xl w-full grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
             <div>
               <AnimatedText delay={0.2} className="text-4xl md:text-7xl font-medium tracking-tight text-white mb-8">
-                Robotic Process <br /> Automation RPA
+                Deep Integrations <br /> and Automation
               </AnimatedText>
               <AnimatedText delay={0.4} className="text-lg text-white/60 font-light leading-relaxed mb-8">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique. Duis cursus, mi quis viverra ornare, eros dolor interdum nulla.
+                Integrates directly with your existing software to execute tasks end to end, in real time.
               </AnimatedText>
             </div>
             <div className="space-y-6">
@@ -219,7 +220,7 @@ export default function Overlay() {
                   About Us
                 </AnimatedText>
                 <ScrollRevealText
-                  text="Dynoz is a team of professionals with over 8+ years demonstrated competence in AI, focuses on delivering integrated, reliable solutions."
+                  text="Dynoz helps hospitality and travel businesses handle customer interactions faster, reduce operational load, and deliver consistent service at scale"
                   className="text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight text-gray-700 leading-[1.1]"
                 />
               </div>
@@ -256,13 +257,56 @@ export default function Overlay() {
               Ready to scale?
             </AnimatedText>
             <AnimatedText delay={0.4} className="text-lg text-white/60 font-light leading-relaxed mb-12">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique. Duis cursus, mi quis viverra ornare.
+              Ready to transform how your business serves customers
             </AnimatedText>
             <AnimatedText delay={0.6}>
               <button className="px-12 py-5 rounded-full bg-white text-black text-sm uppercase tracking-[0.2em] font-bold hover:bg-white/80 transition-colors cursor-pointer">
                 Contact Us
               </button>
             </AnimatedText>
+          </div>
+        </section>
+
+        {/* NEW PAGE 5: Impact Metrics */}
+        <section className="relative w-full min-h-screen flex flex-col items-center justify-center px-4 py-32 bg-[#02040a] rounded-t-[3rem] border-t border-white/5 shadow-[0_-30px_60px_rgba(0,0,0,0.8)] z-[75] overflow-hidden">
+          
+          {/* Subtle Ambient Background */}
+          <div className="absolute inset-0 pointer-events-none opacity-30" 
+               style={{ 
+                 backgroundImage: 'radial-gradient(circle at center, rgba(59, 130, 246, 0.05) 0%, transparent 70%)'
+               }}
+          />
+
+          <div className="max-w-7xl w-full relative z-10 flex flex-col items-center">
+            
+            {/* Section Header */}
+            <div className="text-center mb-24">
+              <AnimatedText delay={0.2} className="text-[10px] md:text-xs uppercase tracking-[0.4em] text-blue-400/80 mb-6 font-semibold">
+                GLOBAL IMPACT
+              </AnimatedText>
+              <AnimatedText delay={0.4} className="text-4xl md:text-6xl font-medium tracking-tight text-white">
+                Proven Scale & Reliability
+              </AnimatedText>
+            </div>
+
+            {/* Metrics Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full">
+              {/* Row 1 */}
+              <AnimatedCounter value={10} suffix="M+" label="Guest Interactions" delay={0.2} duration={3} />
+              <AnimatedCounter value={99.9} suffix="%" decimals={1} label="Uptime Reliability" delay={0.4} duration={3.5} />
+              <AnimatedCounter value={24} suffix="/7" label="AI Operations" delay={0.6} duration={2.5} />
+              
+              {/* Row 2 (Centered 2 items) */}
+              <div className="lg:col-span-3 flex flex-col md:flex-row justify-center gap-6 mt-0 lg:mt-6">
+                <div className="w-full lg:w-1/3">
+                  <AnimatedCounter value={50} suffix="+" label="Hotel Partners" delay={0.8} duration={3} />
+                </div>
+                <div className="w-full lg:w-1/3">
+                  <AnimatedCounter value={15} label="Languages Supported" delay={1.0} duration={2.5} />
+                </div>
+              </div>
+            </div>
+
           </div>
         </section>
 
