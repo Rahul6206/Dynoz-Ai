@@ -11,10 +11,10 @@ export default function ScrollRevealText({ text, className }) {
     const ctx = gsap.context(() => {
       const words = containerRef.current.querySelectorAll('.reveal-word')
       
-      // Set initial color to gray (white with 40% opacity)
-      gsap.set(words, { color: 'rgba(255, 255, 255, 0.4)' })
+      // Set initial color to gray (white with 15% opacity for a subtle start)
+      gsap.set(words, { color: 'rgba(255, 255, 255, 0.15)' })
 
-      // Animate to solid white on scroll
+      // Animate to a soft, premium white on scroll instead of harsh solid white
       gsap.to(words, {
         scrollTrigger: {
           trigger: containerRef.current,
@@ -22,7 +22,7 @@ export default function ScrollRevealText({ text, className }) {
           end: "bottom 30%",
           scrub: 0.5,
         },
-        color: '#ffffff',
+        color: 'rgba(255, 255, 255, 0.75)',
         stagger: 0.1,
       })
     }, containerRef)

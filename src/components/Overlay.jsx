@@ -1,6 +1,8 @@
 import AnimatedText from './AnimatedText'
 import GemNode from './GemNode'
 import ScrollRevealText from './ScrollRevealText'
+import TechCard from './TechCard'
+import FooterWatermark from './FooterWatermark'
 
 export default function Overlay() {
   return (
@@ -115,31 +117,50 @@ export default function Overlay() {
       <div id="stacked-cards" className="relative w-full z-40">
 
         {/* NEW PAGE 1: Technology Stack */}
-        <section className="sticky top-0 w-full min-h-screen flex flex-col items-center justify-center px-4 py-24 bg-gradient-to-b from-[#0b101e] to-[#020205] rounded-t-[3rem] border-t border-blue-500/20 shadow-[0_-30px_60px_rgba(0,0,0,0.6)] z-40">
-          <div className="max-w-6xl w-full">
-            <AnimatedText delay={0} className="text-4xl md:text-6xl font-medium tracking-tight text-white mb-16 text-center">
-              Technology Stack
-            </AnimatedText>
+        <section className="sticky top-0 w-full min-h-screen flex flex-col items-center justify-center px-4 py-24 bg-[#050811] rounded-t-[3rem] border-t border-blue-500/20 shadow-[0_-30px_60px_rgba(0,0,0,0.6)] z-40 overflow-hidden">
+          
+          {/* Subtle Background Grid Pattern */}
+          <div className="absolute inset-0 pointer-events-none opacity-20" 
+               style={{ 
+                 backgroundImage: 'linear-gradient(rgba(59, 130, 246, 0.2) 1px, transparent 1px), linear-gradient(90deg, rgba(59, 130, 246, 0.2) 1px, transparent 1px)',
+                 backgroundSize: '40px 40px',
+                 maskImage: 'radial-gradient(circle at center, black 40%, transparent 80%)',
+                 WebkitMaskImage: 'radial-gradient(circle at center, black 40%, transparent 80%)'
+               }}
+          />
+
+          <div className="max-w-6xl w-full relative z-10">
+            {/* Tighter Visual Hierarchy Header */}
+            <div className="flex flex-col items-center text-center mb-16">
+              <AnimatedText delay={0} className="text-[10px] md:text-xs uppercase tracking-[0.3em] text-blue-400 mb-4 font-semibold opacity-80">
+                POWERING DYNOZ AI
+              </AnimatedText>
+
+              <AnimatedText delay={0.2} className="text-4xl md:text-6xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-br from-blue-100 via-white to-blue-600 drop-shadow-[0_0_20px_rgba(59,130,246,0.3)] mb-6">
+                Technology Stack
+              </AnimatedText>
+
+              <AnimatedText delay={0.4} className="text-sm md:text-base text-white/50 max-w-2xl font-light leading-relaxed">
+                Dynoz leverages modern, high-performance web technologies and neural-inspired architectures to deliver zero-latency operations for global hospitality.
+              </AnimatedText>
+            </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="p-10 rounded-3xl bg-blue-500/5 border border-blue-500/10 hover:bg-blue-500/10 hover:border-blue-500/30 transition-all">
-                <h3 className="text-xl font-bold text-white mb-4"># Three.js & WebGL</h3>
-                <p className="text-sm text-white/60 leading-relaxed font-light">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique. Duis cursus, mi quis viverra ornare.
-                </p>
-              </div>
-              <div className="p-10 rounded-3xl bg-blue-500/5 border border-blue-500/10 hover:bg-blue-500/10 hover:border-blue-500/30 transition-all">
-                <h3 className="text-xl font-bold text-white mb-4"># GSAP ScrollTrigger</h3>
-                <p className="text-sm text-white/60 leading-relaxed font-light">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique. Duis cursus, mi quis viverra ornare.
-                </p>
-              </div>
-              <div className="p-10 rounded-3xl bg-blue-500/5 border border-blue-500/10 hover:bg-blue-500/10 hover:border-blue-500/30 transition-all">
-                <h3 className="text-xl font-bold text-white mb-4"># React Three Fiber</h3>
-                <p className="text-sm text-white/60 leading-relaxed font-light">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique. Duis cursus, mi quis viverra ornare.
-                </p>
-              </div>
+              <TechCard 
+                delay={0.2}
+                title="# Three.js & WebGL" 
+                description="Powering our ultra-premium immersive 3D interface, allowing for real-time fluid visual feedback and neural network visualizations directly in the browser."
+              />
+              <TechCard 
+                delay={0.4}
+                title="# GSAP ScrollTrigger" 
+                description="Driving the physics-based synchronized animations that tie scroll velocity to real-time 3D rotation, creating a completely seamless interactive journey."
+              />
+              <TechCard 
+                delay={0.6}
+                title="# React Three Fiber" 
+                description="Bridging React's declarative component model with WebGL's performance, enabling sophisticated rendering techniques and complex scene orchestrations."
+              />
             </div>
           </div>
         </section>
@@ -246,6 +267,74 @@ export default function Overlay() {
         </section>
 
       </div>
+
+      {/* FOOTER SECTION */}
+      <footer className="relative w-full bg-black text-white pt-32 pb-12 px-8 md:px-24 z-[80] overflow-hidden border-t border-white/10">
+        
+        {/* Animated Background Large Text Watermark */}
+        <FooterWatermark text="DYNOZ AI" />
+
+        <div className="relative max-w-7xl mx-auto z-10">
+          {/* Top Section: Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-8 mb-24">
+            
+            {/* Column 1: Brand & Newsletter */}
+            <div className="md:col-span-2 pr-0 md:pr-12">
+              <div className="font-semibold text-2xl tracking-widest uppercase text-white mb-6">
+                Dynoz<span className="text-white/50">.ai</span>
+              </div>
+              <p className="text-sm text-white/60 font-light leading-relaxed mb-8 max-w-sm">
+                The engineered AI operations layer built exclusively for hospitality and travel. Automate, scale, and elevate your service.
+              </p>
+              
+              <div className="relative max-w-sm">
+                <input 
+                  type="email" 
+                  placeholder="Enter your email" 
+                  className="w-full bg-white/5 border border-white/10 rounded-full py-4 pl-6 pr-32 text-sm text-white focus:outline-none focus:border-white/30 focus:bg-white/10 transition-all placeholder-white/30"
+                />
+                <button className="absolute right-1.5 top-1.5 bottom-1.5 px-6 rounded-full bg-white text-black text-xs uppercase tracking-widest font-bold hover:bg-white/80 transition-colors">
+                  Subscribe
+                </button>
+              </div>
+            </div>
+
+            {/* Column 2: Navigation */}
+            <div>
+              <h4 className="text-xs uppercase tracking-[0.2em] font-semibold text-white/40 mb-6">Navigation</h4>
+              <ul className="space-y-4">
+                <li><a href="#" className="text-sm text-white/70 hover:text-white transition-colors">Services</a></li>
+                <li><a href="#" className="text-sm text-white/70 hover:text-white transition-colors">Technology</a></li>
+                <li><a href="#" className="text-sm text-white/70 hover:text-white transition-colors">Enterprise</a></li>
+                <li><a href="#" className="text-sm text-white/70 hover:text-white transition-colors">About Us</a></li>
+              </ul>
+            </div>
+
+            {/* Column 3: Connect */}
+            <div>
+              <h4 className="text-xs uppercase tracking-[0.2em] font-semibold text-white/40 mb-6">Connect</h4>
+              <ul className="space-y-4">
+                <li><a href="#" className="text-sm text-white/70 hover:text-white transition-colors">LinkedIn</a></li>
+                <li><a href="#" className="text-sm text-white/70 hover:text-white transition-colors">Twitter (X)</a></li>
+                <li><a href="#" className="text-sm text-white/70 hover:text-white transition-colors">Instagram</a></li>
+                <li><a href="#" className="text-sm text-white/70 hover:text-white transition-colors">Contact</a></li>
+              </ul>
+            </div>
+
+          </div>
+
+          {/* Bottom Section: Copyright & Legal */}
+          <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-white/10 gap-4">
+            <p className="text-xs text-white/40 font-light">
+              &copy; {new Date().getFullYear()} Dynoz AI. All rights reserved.
+            </p>
+            <div className="flex gap-6">
+              <a href="#" className="text-xs text-white/40 hover:text-white transition-colors">Privacy Policy</a>
+              <a href="#" className="text-xs text-white/40 hover:text-white transition-colors">Terms of Service</a>
+            </div>
+          </div>
+        </div>
+      </footer>
     </div>
   )
 }
