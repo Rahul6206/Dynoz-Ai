@@ -7,7 +7,14 @@ function App() {
   const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
-    // Lock scrolling while loading screen is active
+    // 1. Remove the instant HTML preloader once React is ready
+    const loader = document.getElementById('initial-loader')
+    if (loader) {
+      loader.style.opacity = '0'
+      setTimeout(() => loader.remove(), 500) // Wait for fade out
+    }
+
+    // 2. Lock scrolling while React loading screen is active
     if (isLoading) {
       document.body.style.overflow = 'hidden'
       window.scrollTo(0, 0)
